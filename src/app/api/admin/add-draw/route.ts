@@ -20,14 +20,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "draw_date and payload required" }, { status: 400 });
   }
 
-  insertDraw({
-    game,
-    draw_date: String(body.draw_date),
-    draw_label: body.draw_label ? String(body.draw_label) : null,
-    draw_no: body.draw_no ?? null,
-    payload: body.payload,
-    source: body.source ?? "manual",
-  });
+  await insertDraw({
+  game,
+  draw_date: String(body.draw_date),
+  draw_label: body.draw_label ? String(body.draw_label) : null,
+  draw_no: body.draw_no ?? null,
+  payload: body.payload,
+  source: body.source ?? "manual",
+});
+
 
   return NextResponse.json({ ok: true });
 }

@@ -19,16 +19,17 @@ export async function GET(req: Request) {
     });
   }
 
-  const rows = listDraws(game, 50).map((r: any) => ({
-    id: r.id,
-    game: r.game,
-    draw_date: r.draw_date,
-    draw_label: r.draw_label,
-    draw_no: r.draw_no,
-    payload: JSON.parse(r.payload_json),
-    source: r.source,
-    created_at: r.created_at,
-  }));
+ const rows = (await listDraws(game, 50)).map((r: any) => ({
+  id: r.id,
+  game: r.game,
+  draw_date: r.draw_date,
+  draw_label: r.draw_label,
+  draw_no: r.draw_no,
+  payload: JSON.parse(r.payload_json),
+  source: r.source,
+  created_at: r.created_at,
+}));
+
 
   return NextResponse.json({ game, kind: "draw", results: rows });
 }
